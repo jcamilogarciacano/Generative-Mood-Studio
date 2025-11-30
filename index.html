@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generative Mood Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/addons/p5.sound.min.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <section class="controls">
+        <header class="hero">
+          <p class="eyebrow">Generative Mood Studio</p>
+          <h1>Paint the vibe</h1>
+          <p class="lede">
+            Blend motion, light, and geometry with the sliders. Turn on the drone for an ambient layer.
+          </p>
+        </header>
+
+        <div class="slider-group">
+          <div class="slider">
+            <div class="label-row">
+              <label for="calm-chaotic">Calm → Chaotic</label>
+              <span id="calm-chaotic-value" class="value">0.50</span>
+            </div>
+            <input type="range" min="0" max="100" value="50" id="calm-chaotic" />
+          </div>
+
+          <div class="slider">
+            <div class="label-row">
+              <label for="dark-bright">Dark → Bright</label>
+              <span id="dark-bright-value" class="value">0.50</span>
+            </div>
+            <input type="range" min="0" max="100" value="50" id="dark-bright" />
+          </div>
+
+          <div class="slider">
+            <div class="label-row">
+              <label for="simple-complex">Simple → Complex</label>
+              <span id="simple-complex-value" class="value">0.50</span>
+            </div>
+            <input type="range" min="0" max="100" value="50" id="simple-complex" />
+          </div>
+
+          <div class="slider">
+            <div class="label-row">
+              <label for="organic-geometric">Organic → Geometric</label>
+              <span id="organic-geometric-value" class="value">0.50</span>
+            </div>
+            <input type="range" min="0" max="100" value="50" id="organic-geometric" />
+          </div>
+        </div>
+
+        <div class="buttons">
+          <button id="randomize" class="ghost">Randomize mood</button>
+          <button id="sound-toggle" class="primary">Enable soundscape</button>
+        </div>
+
+        <div class="status-row">
+          <span id="sound-status">Sound off</span>
+          <span class="hint-text">Higher complexity adds agents; geometric snaps motion to a grid.</span>
+        </div>
+      </section>
+
+      <section class="canvas-area">
+        <div id="canvas-holder" class="canvas-holder"></div>
+        <div class="canvas-footer">
+          <p>Resize the window or randomize to reshape the field.</p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./dist/main.js"></script>
+  </body>
+</html>
